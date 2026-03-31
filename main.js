@@ -307,9 +307,9 @@ module.exports = class VocabDefinitionsPlugin extends Plugin {
 
     // Dismiss on any click outside the popover.
     const onClickOutside = (evt) => {
-      // Ignore clicks inside the summary (which contains both the button and
-      // the popover) — the button's own handler manages toggle from there.
-      if (summary.contains(evt.target)) return;
+      // Ignore some clicks (especially for my obsidian-timed-audio)
+      if (evt.target?.tagName === 'BUTTON') return;
+      // if (evt.target?.classList.contains('timed-audio-btn')) return;
       popover.remove();
       document.removeEventListener("click", onClickOutside, { capture: true });
     };
