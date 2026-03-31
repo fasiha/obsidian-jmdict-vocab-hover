@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-vocab-hover",
+  "name": "Vocab Definitions",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "Show JMDict definitions for annotated vocab blocks.",
+  "author": "fasiha",
+  "isDesktopOnly": false
+}
