@@ -118,6 +118,11 @@ function renderCards(container, words, tags, { compact = false, bullets = [] } =
 
 // Minimal CSS injected once into the document head.
 const STYLE = `
+/* Avoid a large gap between paragraph and details */
+.el-p:has(+ .el-details) > p {
+  margin-block-end: 0;
+}
+
 .vocab-def-btn {
   font-size: 0.75em;
   padding: 0 0.5em;
