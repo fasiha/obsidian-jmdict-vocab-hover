@@ -302,10 +302,11 @@ module.exports = class VocabDefinitionsPlugin extends Plugin {
 
     // Dismiss on any click outside the popover.
     const onClickOutside = (evt) => {
-      if (!popover.contains(evt.target)) {
-        popover.remove();
-        document.removeEventListener("click", onClickOutside, { capture: true });
-      }
+      // Ignore clicks inside the summary (which contains both the button and
+      // the popover) — the button's own handler manages toggle from there.
+      if (summary.contains(evt.target)) return;
+      popover.remove();
+      document.removeEventListener("click", onClickOutside, { capture: true });
     };
     // Capture phase so we see clicks before they're stopped by anything else.
     // Timeout so this very click (which opened the popover) doesn't immediately close it.
